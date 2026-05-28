@@ -198,44 +198,6 @@ Deletes a product by ID.
 - **URL:** `{{base_url}}/products?id=1`
 - No body needed
 
----
-
-### Common Postman Errors & Fixes
-
-| Problem | Cause | Fix |
-|---|---|---|
-| `Could not get response` | Server not running | Start Apache/Nginx + MySQL in XAMPP |
-| `404 Not Found` | Wrong URL or .htaccess not working | Check `mod_rewrite` is enabled |
-| `Database connection failed` | MySQL not running or wrong credentials | Check `db.php` and start MySQL |
-| `422 Unprocessable` | Missing required fields | Include `name`, `price`, and `stock` in body |
-
----
-
-## Why Does `app.js` Look Like a Plain Comment?
-
-`app.js` is now a normal JavaScript file. The browser loads it directly as JS, without PHP wrapping it.
-
-The CSS file is now served from `styles.css`, and the main application logic is plain JavaScript.
-
-```js
-// JavaScript Application
-// ... pure JavaScript below ...
-```
-
-The trick is the `header()` call at the top. PHP runs first, sets the `Content-Type` response header to `application/javascript`, and then outputs everything below the closing `?>` tag as raw text.
-
-**Why it looks like a comment in your editor:**
-- The file has a `.php` extension, so your editor syntax-highlights it as PHP
-- All the JavaScript below `?>` has no PHP syntax to highlight, so it appears dim/gray — exactly like a block comment
-- The code is perfectly valid JavaScript; it's just the editor that's confused by the `.php` extension
-
-**Why do it this way instead of `.js` / `.css` files?**
-- It lets you use PHP inside your JS/CSS if needed (e.g., injecting a PHP variable into a script)
-- It keeps everything inside one PHP project without configuring the web server to serve `.js` files differently
-- The browser doesn't care — it receives the correct `Content-Type` header and processes it normally
-
----
-
 ## Database Setup
 
 ```sql
